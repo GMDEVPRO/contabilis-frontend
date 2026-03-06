@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A3C5E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0D2438;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0D080;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#C9A84C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9A7A2A;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="shineGrad" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.12" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo gradiente -->
+  <rect width="64" height="64" rx="14" ry="14" fill="url(#bgGrad)"/>
+  <rect width="64" height="64" rx="14" ry="14" fill="url(#shineGrad)"/>
+
+  <!-- Borda dourada fina -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" ry="13"
+        fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- Letra C dourada metálica -->
+  <path d="M45 21
+           C41 16.5 35.5 13.5 29.5 13.5
+           C18.5 13.5 9.5 22.5 9.5 33
+           C9.5 43.5 18.5 52.5 29.5 52.5
+           C35.5 52.5 41 49.5 45 45
+           L39 39.5
+           C36.5 42.5 33.2 44.2 29.5 44.2
+           C22.8 44.2 17.2 39.2 17.2 33
+           C17.2 26.8 22.8 21.8 29.5 21.8
+           C33.2 21.8 36.5 23.5 39 26.5
+           Z"
+        fill="url(#goldGrad)" filter="url(#shadow)"/>
+
+  <!-- Linhas decorativas -->
+  <line x1="12" y1="8" x2="52" y2="8" stroke="#C9A84C" stroke-width="1" opacity="0.3" stroke-linecap="round"/>
+  <line x1="12" y1="56" x2="52" y2="56" stroke="#C9A84C" stroke-width="1" opacity="0.3" stroke-linecap="round"/>
+
+  <!-- Pontos brilhantes nas pontas do C -->
+  <circle cx="44.5" cy="21.5" r="2.5" fill="#F0D080" opacity="0.85"/>
+  <circle cx="44.5" cy="44.5" r="2.5" fill="#F0D080" opacity="0.85"/>
+</svg>

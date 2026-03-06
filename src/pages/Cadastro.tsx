@@ -36,7 +36,7 @@ const Cadastro: React.FC = () => {
 
     setLoading(true);
     try {
-       const response = await api.post('/api/auth/cadastrar', { nome, email, senha });
+       const response = await api.post('/api/auth/cadastro', { nome, email, senha });
       const data = response.data;
 
       // Salva token e dados
