@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../services/api';
 
 const COLORS = {
   azulEscuro: '#1A3C5E',
@@ -31,15 +32,42 @@ const labelStyle: React.CSSProperties = {
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [erro, setErro] = useState('');
+  const [loading, setLoading] = useState(false);
   const [btnHovered, setBtnHovered] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email === 'admin@contabilis.com' && senha === 'admin123') {
-      navigate('/admin');
-    } else {
-      navigate('/cliente');
+    setErro('');
+
+    if (!email || !senha) {
+      setErro('Preencha email e senha.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { data } = await api.post('/api/auth/login', { email, senha });
+
+      // Salva token e dados do usuário
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('usuario', JSON.stringify({
+        nome: data.nome,
+        email: data.email,
+        role: data.role,
+      }));
+
+      // Redireciona conforme o perfil
+      if (data.role === 'ADMIN') {
+        navigate('/admin');
+      } else {
+        navigate('/cliente');
+      }
+    } catch {
+      setErro('Email ou senha inválidos. Tente novamente.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -87,6 +115,22 @@ const Login: React.FC = () => {
           </h1>
           <div style={{ width: '50px', height: '3px', backgroundColor: COLORS.dourado, margin: '0 auto 24px auto' }} />
 
+          {/* Mensagem de erro */}
+          {erro && (
+            <div style={{
+              backgroundColor: '#FEE2E2',
+              border: '1px solid #FCA5A5',
+              borderRadius: '6px',
+              padding: '10px 14px',
+              marginBottom: '16px',
+              fontSize: '14px',
+              color: '#B91C1C',
+              textAlign: 'center',
+            }}>
+              ⚠️ {erro}
+            </div>
+          )}
+
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <label style={labelStyle}>Email</label>
             <input
@@ -105,30 +149,41 @@ const Login: React.FC = () => {
               onChange={e => setSenha(e.target.value)}
               required
               placeholder="••••••••"
+              onKeyDown={e => e.key === 'Enter' && handleSubmit(e as any)}
               style={inputStyle}
             />
 
             <button
               type="submit"
               onClick={handleSubmit}
+              disabled={loading}
               onMouseEnter={() => setBtnHovered(true)}
               onMouseLeave={() => setBtnHovered(false)}
               style={{
                 marginTop: '28px',
                 padding: '12px',
-                backgroundColor: btnHovered ? COLORS.offWhite : COLORS.dourado,
+                backgroundColor: loading ? '#e0c97a' : btnHovered ? COLORS.offWhite : COLORS.dourado,
                 color: COLORS.azulEscuro,
                 border: `2px solid ${COLORS.dourado}`,
                 borderRadius: '8px',
-                cursor: 'pointer',
+                cursor: loading ? 'not-allowed' : 'pointer',
                 fontWeight: 'bold',
                 fontSize: '16px',
                 transition: 'all 0.2s ease',
               }}
             >
-              Entrar
+              {loading ? 'Entrando...' : 'Entrar'}
             </button>
           </div>
+
+          {/* Link para cadastro */}
+          <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '14px', color: COLORS.textoSecundario }}>
+            Não tem conta?{' '}
+            <a href="/cadastro" style={{ color: COLORS.dourado, fontWeight: 'bold', textDecoration: 'none' }}>
+              Cadastre-se
+            </a>
+          </p>
+
         </div>
       </div>
 
